@@ -17,7 +17,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nhghgvvedotcom.GorillaTagMobile
-        PRODUCT_NAME: Gorilla Tag Mobile
         INFOPLIST_KEY_CFBundleDisplayName: Gorilla Tag Mobile
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         GENERATE_INFOPLIST_FILE: YES
