@@ -1,5 +1,6 @@
 import SwiftUI
 import SceneKit
+import GameController
 
 @main
 struct GorillaTagMobileApp: App {
@@ -13,6 +14,7 @@ struct GorillaTagMobileApp: App {
 
 struct ContentView: View {
     @State private var playMode = "Touchscreen"
+    @StateObject private var controllers = ControllerInputManager()
 
     var body: some View {
         ZStack {
@@ -41,6 +43,15 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 24)
 
+                Text(controllers.connectionSummary)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(controllers.connectedCount > 0 ? .green : .white.opacity(0.65))
+                    .padding(.top, 4)
+
+                Text("Pair Joy-Cons in iPhone Settings → Bluetooth")
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.6))
+
                 Text("Early prototype • Forest test scene")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.65))
@@ -49,6 +60,7 @@ struct ContentView: View {
             }
             .padding(.top, 40)
             .foregroundStyle(.white)
+            .onAppear { controllers.start() }
         }
     }
 
